@@ -19,16 +19,96 @@ pronto.
 - salvar dados em um arquivo JSON;
 - verificar o comportamento do programa com testes.
 
-## Pré-requisitos
+## Preparando o computador
 
-Confira se o Python está instalado:
+Você precisará de um **terminal**, que é o programa no qual digitamos comandos.
+No macOS, pressione `Command + Espaço`, digite `Terminal` e pressione `Enter`.
+
+Vamos instalar o Python com o [asdf](https://asdf-vm.com/). O asdf é um
+gerenciador de versões: ele permite instalar o Python e escolher qual versão
+cada projeto deve usar. Os passos abaixo são necessários apenas uma vez no
+computador.
+
+> Estas instruções são destinadas ao macOS e consideram o uso do Zsh, seu shell
+> padrão.
+
+### 1. Instale as ferramentas necessárias
+
+O caminho mais simples usa o Homebrew, um instalador de ferramentas de
+desenvolvimento para macOS. Confira primeiro se ele já está instalado:
+
+```sh
+brew --version
+```
+
+Se aparecer `command not found`, instale o Homebrew seguindo as instruções no
+[site oficial](https://brew.sh/pt_BR/). Depois, feche e abra o terminal e
+execute:
+
+```sh
+brew install asdf git coreutils bash openssl readline sqlite3 xz zlib tcl-tk
+```
+
+### 2. Configure o asdf no Zsh
+
+O diretório de *shims* contém pequenos arquivos que encaminham comandos como
+`python3` para a versão escolhida pelo asdf. Ele precisa estar no `PATH`, a
+lista de lugares nos quais o shell procura programas.
+
+Execute:
+
+```sh
+echo 'export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Confirme a instalação:
+
+```sh
+asdf version
+```
+
+O resultado deve começar com uma versão, por exemplo `v0.18`. O número exato
+pode ser diferente.
+
+### 3. Instale o Python 3
+
+O asdf usa **plugins** para aprender a instalar cada linguagem. Adicione o
+plugin do Python:
+
+```sh
+asdf plugin add python https://github.com/asdf-community/asdf-python.git
+```
+
+Agora escolha a versão estável mais recente do Python para este projeto e
+instale-a. Execute estes comandos dentro da pasta do projeto:
+
+```sh
+asdf set python latest
+asdf install
+```
+
+A instalação pode levar alguns minutos porque o Python é compilado no seu
+computador. O primeiro comando cria o arquivo `.tool-versions`, que informa ao
+asdf qual versão deve ser usada nesta pasta.
+
+### 4. Verifique a instalação
+
+Ainda dentro da pasta do projeto, execute:
 
 ```sh
 python3 --version
+asdf current python
 ```
 
-É recomendável usar Python 3.11 ou mais recente, mas as atividades usam apenas
-recursos básicos da linguagem.
+O primeiro comando deve mostrar `Python 3` seguido do número da versão. O
+segundo deve mostrar a mesma versão e indicar o arquivo `.tool-versions` deste
+projeto.
+
+Se aparecer `command not found`, feche e abra o terminal e tente novamente. Se
+o erro continuar, confira a configuração do arquivo `~/.zshrc` na etapa 2. Se
+a instalação do Python falhar, copie desde a primeira linha que contém `error`
+até o final da mensagem para investigar a causa.
 
 ## Como começar
 
